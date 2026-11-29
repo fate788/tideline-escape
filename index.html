@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111d22">
+  <meta name="description" content="用钩索穿过旧港，在涨潮前拿到动力芯并赶到撤离点。原创横版动作游戏。">
+  <title>回潮线 · 旧港撤离</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main class="cabinet">
+    <header class="masthead">
+      <a class="brand" href="https://fate788.github.io/personal-blog/projects/tideline/index.html" aria-label="回潮线作品页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>回潮线</strong>
+      </a>
+      <a class="portfolio" href="https://fate788.github.io/personal-blog/">李子衡的作品集 <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <div class="deck" aria-label="回潮线游戏">
+      <div class="station">
+        <div class="current"><span class="station-light" aria-hidden="true"></span><span id="station-name">旧港抢修</span></div>
+        <div class="tools">
+          <button id="reset" type="button" title="从关卡起点重开（R）">重开</button>
+          <button id="pause" type="button" disabled title="暂停（Esc）">暂停</button>
+          <button id="expand" type="button" title="切换全屏" hidden>全屏</button>
+        </div>
+      </div>
+
+      <div class="game-frame" id="game-frame" data-state="intro" tabindex="0" aria-label="游戏画面" aria-describedby="key-guide">
+        <canvas id="scene" width="960" height="540" aria-label="横版港口闯关场景"></canvas>
+        <div class="hud" id="hud" hidden>
+          <div class="hud-left">
+            <div class="meter hearts" id="hearts" aria-label="体力 3 / 3"></div>
+            <div class="meter cores" id="core-meter" aria-label="动力芯 0 / 1"><span aria-hidden="true" class="core-gem"></span><b id="cores">0 / 1</b></div>
+            <div class="meter spark-meter"><span aria-hidden="true">✦</span><b id="sparks">0</b><span class="visually-hidden">电能碎片</span></div>
+          </div>
+          <div class="meter clock" title="用时"><b id="clock">0:00</b></div>
+        </div>
+        <aside class="coach" id="coach" hidden>
+          <strong id="coach-heading"></strong>
+          <span id="coach-body"></span>
+        </aside>
+        <section class="curtain" id="curtain" aria-labelledby="screen-title">
+          <div class="screen-card" id="screen-card">
+            <p class="screen-kicker" id="screen-kicker">旧港撤离</p>
+            <h1 id="screen-title">回潮线</h1>
+            <p class="screen-copy" id="screen-copy">用钩索穿过旧港，取回动力芯，在涨潮前赶到撤离点。</p>
+            <p class="score" id="score" hidden></p>
+            <div class="screen-actions">
+              <button class="primary" id="primary" type="button">开始闯关 <span aria-hidden="true">→</span></button>
+              <button class="secondary" id="secondary" type="button" hidden></button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="touch-controls" id="touch-controls" aria-label="触屏操作" hidden>
+        <div class="touch-group">
+          <button type="button" data-input="left" aria-label="向左"><span aria-hidden="true">←</span></button>
+          <button type="button" data-input="right" aria-label="向右"><span aria-hidden="true">→</span></button>
+        </div>
+        <div class="touch-group">
+          <button type="button" data-input="jump"><b aria-hidden="true">↑</b><span>跳跃</span></button>
+          <button type="button" data-input="hook"><b aria-hidden="true">↗</b><span>钩索</span></button>
+          <button type="button" data-input="dash"><b aria-hidden="true">»</b><span>冲刺</span></button>
+        </div>
+      </div>
+
+      <div class="guide" id="key-guide">
+        <span><kbd>A</kbd><kbd>D</kbd> 或 <kbd>←</kbd><kbd>→</kbd> 移动</span>
+        <span><kbd>空格</kbd> 跳跃</span>
+        <span><kbd>J</kbd> 钩索</span>
+        <span><kbd>K</kbd> 冲刺</span>
+        <span class="touch-hint">左手移动，右手跳跃、钩索和冲刺</span>
+      </div>
+    </div>
+
+    <nav class="routes" id="routes" aria-label="选择关卡"></nav>
+    <footer>
+      <span>原创游戏 · 李子衡</span>
+      <label class="motion-setting"><input id="motion" type="checkbox"> 减少画面晃动</label>
+    </footer>
+    <noscript>请启用 JavaScript 后打开游戏。</noscript>
+  </main>
+</body>
+</html>
